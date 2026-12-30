@@ -5,6 +5,8 @@
   --primary-light: #534bae;
   --primary-dark: #000051;
   --primary-text: #ffffff;
+  --header-background: var(--primary);
+  --button-background: var(--primary);
 
   /* Secondary colors */
   --secondary: #ff6f00;
@@ -32,11 +34,39 @@
   --info-light: #d1ecf1;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #b6c1ff;
+  --primary-light: #5266b4;
+  --primary-dark: #6678c4;
+  --header-background: #252d58;
+  --button-background: #394b9c;
+  --background: #15171e;
+  --surface: #222630;
+  --text-primary: #f0f1f5;
+  --text-secondary: #c1c5d0;
+  --border: #515867;
+  --border-light: #353b48;
+  --border-focus: #8590a5;
+  --success: #81c784;
+  --success-light: #203d2a;
+  --warning: #ffb74d;
+  --warning-light: #49391e;
+  --error: #ef9a9a;
+  --error-light: #4a282d;
+  --info: #80deea;
+  --info-light: #203d43;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   font-family: Arial, sans-serif;
+}
+
+html {
+  background-color: var(--background);
 }
 
 body {
@@ -54,7 +84,7 @@ header {
   text-align: center;
   padding: 12px 0;
   margin-bottom: 15px;
-  background-color: var(--primary);
+  background-color: var(--header-background);
   color: var(--primary-text);
   border-radius: 5px;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
@@ -288,7 +318,7 @@ section h3 {
 }
 
 button {
-  background-color: var(--primary);
+  background-color: var(--button-background);
   color: white;
   border: none;
   padding: 6px 12px;
@@ -494,6 +524,11 @@ footer {
   transition: all 0.3s ease;
 }
 
+:root[data-theme="dark"] input {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
 .search-box input:focus {
   outline: none;
   border-color: var(--primary-light);
@@ -504,7 +539,7 @@ footer {
   width: 36px;
   height: 100%; /* Make button match input height */
   min-height: 32px; /* Ensure minimum clickable area */
-  background: var(--primary);
+  background: var(--button-background);
   color: white;
   border: none;
   border-radius: 0 20px 20px 0;
@@ -561,7 +596,7 @@ footer {
 .category-filter.active,
 .day-filter.active,
 .time-filter.active {
-  background-color: var(--primary);
+  background-color: var(--button-background);
   color: white;
   border-color: var(--primary-dark);
 }
@@ -617,6 +652,18 @@ footer {
   position: absolute;
   top: 10px;
   right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 767px) {
+  #user-controls {
+    position: static;
+    align-self: flex-end;
+    order: -1;
+    margin: 0 15px 8px;
+  }
 }
 
 #user-status {
