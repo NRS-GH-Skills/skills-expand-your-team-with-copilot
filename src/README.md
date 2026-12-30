@@ -6,6 +6,7 @@ A super simple website application that allows students to view and sign up for 
 
 - View all available extracurricular activities
 - Sign up for activities
+- Share activities using WhatsApp, Facebook, or a copied link
 
 Activities may have an optional `difficulty` field set to `Beginner`,
 `Intermediate`, or `Advanced`. Leave it out for activities open to all levels.
